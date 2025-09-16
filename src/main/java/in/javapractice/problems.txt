@@ -1,0 +1,29 @@
+Description: You are given two lists of transactions for the same day: expectedPayments (what the payment engine should have processed) and processedPayments (what actually got processed). Each Payment:Description: You are given two lists of transactions for the same day: expectedPayments (what the payment engine should have processed) and processedPayments (what actually got processed). Each Payment:
+class Payment {
+   String paymentId;   // unique id
+   String accountId;   // payer account id
+   String merchantId;
+   double amount;
+   String currency;    // assume all are same currency for this task
+   String status;      // e.g., "PENDING","COMPLETED","FAILED"
+}
+
+Tasks (using Streams):
+	1.	Find paymentIds present in expectedPayments but missing in processedPayments.
+	2.	Find paymentIds that are present in both but the amount differs (tolerance 0.01).
+	3.	Return a Map<String, List<String>> of accountId -> list of failed paymentIds from processedPayments where status == "FAILED".Tasks (using Streams):
+	1.	Find paymentIds present in expectedPayments but missing in processedPayments.
+	2.	Find paymentIds that are present in both but the amount differs (tolerance 0.01).
+	3.	Return a Map<String, List<String>> of accountId -> list of failed paymentIds from processedPayments where status == "FAILED".
+
+expectedPayments = List.of(
+ new Payment("p1","a1","m1",100.00,"INR","PENDING"),
+ new Payment("p2","a2","m2",50.00,"INR","PENDING"),
+ new Payment("p3","a1","m3",25.00,"INR","PENDING")
+);
+
+processedPayments = List.of(
+ new Payment("p1","a1","m1",100.00,"INR","COMPLETED"),
+ new Payment("p2","a2","m2",55.00,"INR","COMPLETED"),
+ new Payment("p4","a3","m2",10.00,"INR","FAILED")
+);
